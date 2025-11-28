@@ -103,7 +103,7 @@ public class Configuracion {
                 cantidadRapida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el numero de cajas rapidas"));
 
                 cantidadPreferencial = Integer.parseInt(JOptionPane.showInputDialog(
-                        "Ingrese cuantas cajas preferenciales desea tener \\n"
+                        "Ingrese cuantas cajas preferenciales desea tener " + "\n"
                         + "Tenga en consideracion que tiene que ser minimo 1"));
 
                 if (cantidadPreferencial < 1) {
@@ -123,13 +123,13 @@ public class Configuracion {
             JOptionPane.showMessageDialog(null,
                     "Bienvenido a el Banco"
                     + nombreBanco
-                    + "\\n Actualmente hay \\n"
+                    + "\nActualmente hay \n"
                     + cantidadCajas
-                    + "cajas normales.\\n"
+                    + " cajas normales.\n"
                     + cantidadRapida
-                    + "cajas rapidas. \\n"
+                    + " cajas rapidas. \n"
                     + cantidadPreferencial
-                    + "cajas preferenciales.");
+                    + " cajas preferenciales.");
         }
         
         

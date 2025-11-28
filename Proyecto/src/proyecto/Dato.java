@@ -19,6 +19,8 @@ public class Dato {
         this.tipo = tipo;
         this.horaCreacion = LocalDateTime.now();
         this.horaAtencion = null;
+        
+    }
 
     public String getNombre() {
         return nombre;

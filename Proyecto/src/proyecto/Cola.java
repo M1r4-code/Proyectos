@@ -41,6 +41,9 @@ public class Cola {
             prim=ult=nuevo;
             JOptionPane.showMessageDialog(null, nuevo + " es su turno. Pase a la caja 1 para ser atendido");
         } else {
+            
+            
+            
             //**Codigo de cola normal, descomentar si es necesario.**//
             //ult.setSig(nuevo);
             //ult=nuevo;
@@ -54,6 +57,9 @@ public class Cola {
                 prim = nuevo;
                 //Si el cliente actual tiene prioridad mas alta coloca al frente. 
             } else {
+                
+                
+                
                 //Si no se recorre la cola para encontrar su lugar. 
                 Nodo actual = prim;
                 //Inicia un ciclo que verifica que no se este al final de la cola y la recorre hasta que encuentre uno de tenga menor prioridad.
@@ -69,6 +75,9 @@ public class Cola {
                     ult = nuevo;
                 }
             }
+            
+            
+            
             JOptionPane.showMessageDialog(null, nuevo + " usted será atendido en la caja 1. \nHay " + cantClientes + " clientes adelante suyo.");
         }
         cantClientes += 1;

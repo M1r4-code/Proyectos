@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package proyecto;
-
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 /**
@@ -16,7 +16,23 @@ public class Proyecto {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        
+        
+       
+        Login login = new Login();
+        Configuracion config = new Configuracion();
         Cola cola = new Cola();
+        
+        login.setNombreUsuario("Miranda");
+        login.setContrasenia("1234");
+        //login.setNombreUsuario("Manuel");
+        //login.setContrasenia("1234");
+        
+        
+        login.MenuLogin();
+        config.checkFile();
+        config.startMenu();
+        
         
         cola.asignar("Juliana", "1", 25, "Depositos", TipoCliente.P, "horaCreacion", -1);
         cola.asignar("Allan", "2", 42, "Retiros", TipoCliente.A, "horaCreacion", -1);

@@ -12,31 +12,35 @@ import javax.swing.JOptionPane;
  */
 public class Login {
     private String nombreUsuario;
-    private String contraseña;
+    private String contrasenia;
 
-    public String getNombre() {
+    public String getNombreUsuario() {
         return nombreUsuario;
     }
 
-    public void setNombre(String nombre) {
+    public void setNombreUsuario(String nombre) {
         this.nombreUsuario = nombre;
     }
 
-    public String getContraseña() {
-        return contraseña;
+    public String getContrasenia() {
+        return contrasenia;
     }
 
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
+    public void setContrasenia(String contrasenia) {
+        this.contrasenia = contrasenia;
     }
-    
+
+    public Login() {
+        this.nombreUsuario = nombreUsuario;
+        this.contrasenia = contrasenia;
+    }
     
     
     public void MenuLogin(){
         String username =  JOptionPane.showInputDialog("Ingrese su nombre de usuario:");
         String usercont = JOptionPane.showInputDialog("Ingrese su contraseña:");
         
-        if(username.equals(nombreUsuario) && usercont.equals(contraseña)){
+        if(username.equals(nombreUsuario) && usercont.equals(contrasenia)){
             JOptionPane.showMessageDialog(null, "Bienvenido.");
         } else {
             JOptionPane.showMessageDialog(null, "Error: Usuario o contraseña incorrectos.");
