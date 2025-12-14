@@ -1,5 +1,10 @@
 package proyecto;
 
+import java.awt.HeadlessException;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 
@@ -8,42 +13,93 @@ public class ColaB {
     private int cantClientes = 0;
     LocalDateTime hora = LocalDateTime.now();
 
+    File archivo = new File("prod.txt");
+    String Nombre;
+    private String id;
+    private int eadad;
+    private String tramite;
+    private String tipo;
+    private int atendidosB;
     public boolean esVacia() {
         return prim == null;
     }
 
     //Encolar
-    public void asignarB(String nombre, String id, int edad, String tramite, TipoCliente tipo) {
-        Nodo nuevo = new Nodo(new Dato(nombre, id, edad, tramite, tipo));
+    public void asignarB(String nombre, String id, int edad, String tramite, TipoCliente tipo, LocalDateTime horaCreacion, LocalDateTime horaAtencion) {
+        Nodo nuevo=new Nodo(new Dato(nombre, id, edad, tramite, tipo, horaCreacion, horaAtencion));
         
-        if (esVacia()) {
+        try {
+            if (esVacia()) {
             prim = ult = nuevo;
-            JOptionPane.showMessageDialog(null, nuevo + " es su turno. Pase a la caja 1 para ser atendido");
+            JOptionPane.showMessageDialog(null, nuevo + " regristrado en caja 2");
+            
+            
         } else {
-                if (nuevo.getSig() == null) {
-                    ult.setSig(nuevo);
-                    ult = nuevo;
-                    JOptionPane.showMessageDialog(null, nuevo + " usted será atendido en la caja 1. \nHay " + cantClientes + " clientes adelante suyo.");
-                }
-            } 
-        cantClientes += 1;
+            if (nuevo.getSig() == null) {
+                ult.setSig(nuevo);
+                ult = nuevo;
+                JOptionPane.showMessageDialog(null, nuevo + " será atendido en la caja 2. \nHay " + cantClientes + " clientes adelante suyo.");
+            }
+        }
+            FileWriter writer = new FileWriter(archivo, true);
+            writer.write(nombre + "," + id + "," + edad + "," + tramite + "," + tipo + ",0\n");
+            writer.close();
+            cantClientes += 1;    
+
+            } catch (HeadlessException | IOException | NumberFormatException e) {
+            }
+        
     }
 
     //Atender
     public void TiqueteAtendidoB() {
-        if (esVacia()) {
-            JOptionPane.showMessageDialog(null, "Error, clientes no encontrados");
-        } else {
-            if (prim == null) {
-                prim.getDato().setHoraAtencion(hora); //Cuando se atiende, se asigna la hora actual a HoraAtencion
-                prim = ult = null;
-            } else {
-                prim = prim.getSig();
-                prim.getDato().setHoraAtencion(hora);
-                JOptionPane.showMessageDialog(null, "Es su turno de ser atendido, pase a la caja, " + prim); //Mensaje para indicarle al cliente que es su turno
+    try {
+        FileReader reader = new FileReader(archivo);
+        String textoArchivo = "";
+        int i;
+
+        while ((i = reader.read()) != -1) {
+            textoArchivo += (char) i;
+        }
+        reader.close();
+
+        String[] lineas = textoArchivo.split("\n");
+
+        boolean atendido = false;
+
+        for (int j = 1; j < lineas.length; j++) {
+            String[] datos = lineas[j].split(",");
+
+            if (datos.length == 6 && datos[5].equals("0")) {
+                String nombre = datos[0];
+                JOptionPane.showMessageDialog(null,nombre + " es su turno de ser atendido, pase a la caja.");
+
+                datos[5] = "1";
+                lineas[j] = String.join(",", datos);
+
+                String[] config = lineas[0].split(",");
+                config[4] = String.valueOf(atendidosB);
+                lineas[0] = String.join(",", config);
+                atendido = true;
+                atendidosB++;
+                break;
             }
         }
-    }
+
+        if (atendido == false) {
+            JOptionPane.showMessageDialog(null, "No hay clientes pendientes");
+            return;
+        }
+
+        FileWriter writer = new FileWriter(archivo);
+        for (String linea : lineas) {
+            writer.write(linea + "\n");
+        }
+        writer.close();
+
+    } catch (HeadlessException | IOException | NumberFormatException e) {
+        }
+}
 
     @Override
     public String toString() {

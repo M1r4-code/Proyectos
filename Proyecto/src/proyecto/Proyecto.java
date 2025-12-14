@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package proyecto;
+import java.io.File;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -17,34 +18,22 @@ public class Proyecto {
      */
     public static void main(String[] args) {
         
-        
-       
+           public static void main(String[] args) {
+        File archivo= new File("prod.txt");
         Login login = new Login();
-        Configuracion config = new Configuracion();
-        Cola cola = new Cola();
+        Configuracion inicio = new Configuracion();
         
-        login.setNombreUsuario("Miranda");
-        login.setContrasenia("1234");
-        //login.setNombreUsuario("Manuel");
-        //login.setContrasenia("1234");
-        
-        
-        login.MenuLogin();
-        config.checkFile();
-        config.startMenu();
-        
-        
-        cola.asignar("Juliana", "1", 25, "Depositos", TipoCliente.P, "horaCreacion", -1);
-        cola.asignar("Allan", "2", 42, "Retiros", TipoCliente.A, "horaCreacion", -1);
-        cola.asignar("Jonathan", "3", 37, "Cambio de Divisas", TipoCliente.B, "horaCreacion", -1);
-        cola.asignar("Maria", "4", 18, "Retiros", TipoCliente.P, "horaCreacion", -1);
-        JOptionPane.showMessageDialog(null, cola);
-
-        cola.TiqueteAtendido();
-        JOptionPane.showMessageDialog(null, cola);
-
-        cola.TiqueteAtendido();
-        JOptionPane.showMessageDialog(null, cola);
+        if(archivo.exists()){// este sirve siempre que el txt prod ya exista
+            login.Login();
+            inicio.bienvenida();
+            login.MenuLogin();
+            
+        }else{// esto solo sirve si el txt prod aun no existe
+            login.Login();
+            inicio.startMenu();
+            inicio.bienvenida();
+            login.MenuLogin();
+        }
     }
 }
 
