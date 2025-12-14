@@ -1,1 +1,2 @@
-BAC,5,2,2
+BCR,2,2,1,0,0,0
+Mauricio,1,50,Depositos,A,1

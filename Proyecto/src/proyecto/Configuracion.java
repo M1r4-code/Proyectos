@@ -17,12 +17,15 @@ import javax.swing.JOptionPane;
  */
 public class Configuracion {
 
-    boolean existeArchivo = false;
+boolean existeArchivo = false;
     File archivo = new File("prod.txt");
     private String nombreBanco;
     private int cantidadCajas;
     private int cantidadPreferencial;
     private int cantidadRapida;
+    private int atendidosA;
+    private int atendidosB;
+    private int atendidosP;
     
     public String getNombreBanco() {
         return nombreBanco;
@@ -89,12 +92,15 @@ public class Configuracion {
             cantidadCajas = Integer.parseInt(partes[1]);
             cantidadRapida = Integer.parseInt(partes[2]);
             cantidadPreferencial = Integer.parseInt(partes[3]);
+            atendidosA = Integer.parseInt(partes[4]);
+            atendidosB = Integer.parseInt(partes[5]);
+            atendidosP = Integer.parseInt(partes[6]);   
 
         } catch (IOException | NumberFormatException e) {
         }
     }
 
-    public  void startMenu() {
+    public void startMenu() {
         if (existeArchivo == false) {
 
             try {
@@ -103,8 +109,9 @@ public class Configuracion {
                 cantidadRapida = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el numero de cajas rapidas"));
 
                 cantidadPreferencial = Integer.parseInt(JOptionPane.showInputDialog(
-                        "Ingrese cuantas cajas preferenciales desea tener " + "\n"
+                        "Ingrese cuantas cajas preferenciales desea tener \n"
                         + "Tenga en consideracion que tiene que ser minimo 1"));
+                
 
                 if (cantidadPreferencial < 1) {
                     JOptionPane.showMessageDialog(null, "Error: Por ley debe tener minimo una caja preferencial");
@@ -112,16 +119,19 @@ public class Configuracion {
 
                 //Escribe los datos en el archivo
                 FileWriter writer = new FileWriter(archivo);
-                writer.write(nombreBanco + "," + cantidadCajas + "," + cantidadRapida + "," + cantidadPreferencial);
+                writer.write(nombreBanco + "," + cantidadCajas + "," + cantidadRapida + "," + cantidadPreferencial+ ",0,0,0\n");
                 writer.close();
 
             } catch (HeadlessException | IOException | NumberFormatException e) {
             }
+            
+        } 
+    }
 
-        } else if (existeArchivo == true){
+    public void bienvenida(){
             readFile();
             JOptionPane.showMessageDialog(null,
-                    "Bienvenido a el Banco"
+                    "Bienvenido a el Banco "
                     + nombreBanco
                     + "\nActualmente hay \n"
                     + cantidadCajas
@@ -131,10 +141,14 @@ public class Configuracion {
                     + cantidadPreferencial
                     + " cajas preferenciales.");
         }
-        
-        
-    }
-
     
+    public static void tipoCambio(){
+        double compra=495.29;
+        double venta=501.76;
+        JOptionPane.showMessageDialog(null, "El tipo de cambio es:\n"
+        +"-Compra: " +compra+"\n"
+        +"-Venta2121"
+        + ": " +venta);
+    }
 
 }

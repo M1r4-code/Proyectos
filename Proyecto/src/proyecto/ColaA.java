@@ -35,8 +35,8 @@ public class ColaA {
     }
 
     //Encolar
-    public void asignarA(String nombre, String id, int edad, String tramite, TipoCliente tipo , LocalDateTime horaCreacion, LocalDateTime horaAtencion) {
-        Nodo nuevo=new Nodo(new Dato(nombre, id, edad, tramite, tipo, horaCreacion, horaAtencion));
+    public void asignarA(String nombre, String id, int edad, String tramite, TipoCliente tipo , LocalDateTime horaCreacion) {
+        Nodo nuevo=new Nodo(new Dato(nombre, id, edad, tramite, tipo, horaCreacion));
         
         try {
             if (esVacia()) {

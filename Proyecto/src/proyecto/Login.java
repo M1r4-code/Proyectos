@@ -5,6 +5,7 @@
 package proyecto;
 
 import javax.swing.JOptionPane;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -71,6 +72,7 @@ public class Login {
                     String tramite = JOptionPane.showInputDialog("Ingrese el trámite:\n-Depositos\n-Retiros\n-Cambio de divisas");
                     String tipoC = JOptionPane.showInputDialog("Ingrese el tipo de cliente: \n-P: Preferencial \n-A: Solo un tramite\n-B: Dos o más tramites  ");
                     TipoCliente tipo = null;
+                    LocalDateTime hora = LocalDateTime.now();
 
                     if (tipoC.equalsIgnoreCase("P")) {
                         tipo = TipoCliente.P;
@@ -80,11 +82,11 @@ public class Login {
                         tipo = TipoCliente.B;
                     }
                     if (tipo == TipoCliente.P) {
-                        colaP.asignarP(nombre, id, edad, tramite, tipo);
+                        colaP.asignarP(nombre, id, edad, tramite, tipo, hora);
                     } else if (tipo == TipoCliente.A) {
-                        colaA.asignarA(nombre, id, edad, tramite, tipo);
+                        colaA.asignarA(nombre, id, edad, tramite, tipo, hora);
                     } else if (tipo == TipoCliente.B) {
-                        colaB.asignarB(nombre, id, edad, tramite, tipo);
+                        colaB.asignarB(nombre, id, edad, tramite, tipo, hora);
                     }
                     break;
                 case "2": 

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package proyecto;
+
 import java.io.File;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -18,17 +19,16 @@ public class Proyecto {
      */
     public static void main(String[] args) {
         
-           public static void main(String[] args) {
-        File archivo= new File("prod.txt");
+        File archivo = new File("prod.txt");
         Login login = new Login();
         Configuracion inicio = new Configuracion();
-        
-        if(archivo.exists()){// este sirve siempre que el txt prod ya exista
+
+        if (archivo.exists()) {// este sirve siempre que el txt prod ya exista
             login.Login();
             inicio.bienvenida();
             login.MenuLogin();
-            
-        }else{// esto solo sirve si el txt prod aun no existe
+
+        } else {// esto solo sirve si el txt prod aun no existe
             login.Login();
             inicio.startMenu();
             inicio.bienvenida();
@@ -36,4 +36,3 @@ public class Proyecto {
         }
     }
 }
-

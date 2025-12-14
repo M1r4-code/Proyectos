@@ -24,7 +24,7 @@ public class Cola {
     //Encolar
     public void asignar(String nombre, String id, int edad, String tramite, TipoCliente tipo, LocalDateTime horaCreacion, LocalDateTime horaAtencion) {
 
-        Nodo nuevo = new Nodo(new Dato(nombre, id, edad, tramite, tipo, horaCreacion, horaAtencion));
+        Nodo nuevo = new Nodo(new Dato(nombre, id, edad, tramite, tipo, horaCreacion));
         if (esVacia()) {
             prim = ult = nuevo;
 

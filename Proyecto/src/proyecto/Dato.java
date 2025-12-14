@@ -11,7 +11,7 @@ public class Dato {
     private LocalDateTime horaCreacion; 
     private LocalDateTime horaAtencion;
 
-    public Dato(String nombre, String id, int edad, String tramite, TipoCliente tipo, LocalDateTime horaCreacion, LocalDateTime horaAtencion) {
+    public Dato(String nombre, String id, int edad, String tramite, TipoCliente tipo, LocalDateTime horaCreacion) {
         this.nombre = nombre;
         this.id = id;
         this.edad = edad;
